@@ -1113,6 +1113,9 @@ public class StockMoveLineServiceImpl implements StockMoveLineService {
 
     final Set<String> productsWithErrors = new HashSet<>();
 
+    final long smId = stockMove.getId();
+    final StockMove[] smHolder = {Beans.get(StockMoveRepository.class).find(smId)};
+
     BatchProcessorHelper batch = BatchProcessorHelper.builder().flushAfterBatch(false).build();
 
     Query<StockMoveLine> query =
@@ -1128,17 +1131,19 @@ public class StockMoveLineServiceImpl implements StockMoveLineService {
         sml -> {
           final Product product = sml.getProduct();
           Object type =
-              productCompanyService.get(product, "productTypeSelect", stockMove.getCompany());
+              productCompanyService.get(product, "productTypeSelect", smHolder[0].getCompany());
           if (!ProductRepository.PRODUCT_TYPE_STORABLE.equals(type)) {
             return;
           }
           try {
-            checkConformitySelection(sml, stockMove);
-          } catch (Exception e) {
+            checkConformitySelection(sml, smHolder[0]);
+          } catch (AxelorException e) {
+            log.debug("Conformity check failed for line {}: {}", sml.getId(), e.getMessage());
             productsWithErrors.add(
-                (String) productCompanyService.get(product, "name", stockMove.getCompany()));
+                (String) productCompanyService.get(product, "name", smHolder[0].getCompany()));
           }
-        });
+        },
+        () -> smHolder[0] = Beans.get(StockMoveRepository.class).find(smId));
 
     if (!productsWithErrors.isEmpty()) {
       String productsWithErrorStr = productsWithErrors.stream().collect(Collectors.joining(", "));
