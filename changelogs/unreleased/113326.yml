@@ -1,0 +1,3 @@
+---
+title: "Sale order: fixed duplicate reference label warning badge shown by default on new sale order form (inverted condition)."
+module: axelor-sale
