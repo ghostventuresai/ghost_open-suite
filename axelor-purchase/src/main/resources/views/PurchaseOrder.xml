@@ -358,7 +358,7 @@
         onClick="save,action-purchase-order-method-draft,save" icon="reply-all-fill"
         readonlyIf="!purchaseOrderLineList || purchaseOrderLineList.length == 0"/>
       <button name="newVersionBtn" title="New version" showIf="statusSelect == 2"
-        onClick="save,action-purchase-record-newVersion,save"
+        onClick="action-budget-purchase-order-group-new-version-btn"
         if="__config__.app.getApp('purchase')?.getManagePurchaseOrderVersion()" icon="tag-fill"
         readonlyIf="!purchaseOrderLineList || purchaseOrderLineList.length == 0"/>
       <button name="separateInNewQuotationBtn" title="Separate in a new quotation"
@@ -900,12 +900,6 @@
       if="purchaseOrderLineList?.isEmpty()"/>
   </action-validate>
 
-  <action-record name="action-purchase-record-newVersion"
-    model="com.axelor.apps.purchase.db.PurchaseOrder">
-    <field name="statusSelect" expr="eval: 1"/>
-    <field name="versionNumber" expr="eval: versionNumber + 1"/>
-  </action-record>
-
   <action-validate name="action-validate-purchase-order-check-selection">
     <error message="You have to choose at least one purchase order"
       if="purchaseOrderToMerge == null || purchaseOrderToMerge.size() == 0"/>
@@ -1110,6 +1104,16 @@
 
   <action-method name="action-purchase-order-method-validate-changes">
     <call class="com.axelor.apps.purchase.web.PurchaseOrderController" method="validateChanges"/>
+  </action-method>
+
+  <action-group name="action-budget-purchase-order-group-new-version-btn">
+    <action name="save"/>
+    <action name="action-budget-purchase-order-method-new-version"/>
+    <action name="save"/>
+  </action-group>
+
+  <action-method name="action-budget-purchase-order-method-new-version">
+    <call class="com.axelor.apps.budget.web.PurchaseOrderController" method="createNewVersion"/>
   </action-method>
 
 </object-views>
