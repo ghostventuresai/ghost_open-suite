@@ -1341,17 +1341,23 @@ public class InvoiceTermServiceImpl implements InvoiceTermService {
     if (invoiceTermList != null) {
       invoiceTermToolService.checkHoldbackBeforeReconcile(invoiceTermList);
 
+      BigDecimal invoicePaymentAmount =
+          invoicePayment != null ? invoicePayment.getAmount() : amount;
       BigDecimal currencyAmount =
           invoicePayment != null
               ? currencyService.getAmountCurrencyConvertedAtDate(
-                  invoicePayment.getCompanyCurrency(),
                   invoicePayment.getCurrency(),
-                  amount,
+                  invoicePayment.getCompanyCurrency(),
+                  invoicePayment.getAmount(),
                   invoicePayment.getPaymentDate())
               : amount;
       invoiceTermPaymentList =
           invoiceTermPaymentService.initInvoiceTermPaymentsWithAmount(
-              invoicePayment, invoiceTermList, amount, currencyAmount, reconcile.getAmount());
+              invoicePayment,
+              invoiceTermList,
+              invoicePaymentAmount,
+              currencyAmount,
+              reconcile.getAmount());
 
       for (InvoiceTermPayment invoiceTermPayment : invoiceTermPaymentList) {
         this.updateInvoiceTermsPaidAmount(

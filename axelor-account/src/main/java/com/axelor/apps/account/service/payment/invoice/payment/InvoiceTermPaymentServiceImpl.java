@@ -163,7 +163,7 @@ public class InvoiceTermPaymentServiceImpl implements InvoiceTermPaymentService 
             || i == invoiceTermCount) {
           invoiceTermPayment =
               createInvoiceTermPayment(
-                  invoicePayment, invoiceTermToPay, currencyAvailableAmount, availableAmount);
+                  invoicePayment, invoiceTermToPay, availableAmount, currencyAvailableAmount);
           availableAmount = BigDecimal.ZERO;
           currencyAvailableAmount = BigDecimal.ZERO;
         } else {
