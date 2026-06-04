@@ -1,0 +1,5 @@
+---
+title: "Stock move: fix lazy initialization exception when sending automatic email on realization."
+module: axelor-stock
+developer: |
+  Added TemplateRepository to StockMoveServiceImpl constructor.

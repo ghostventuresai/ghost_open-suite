@@ -64,6 +64,7 @@ import com.axelor.db.Query;
 import com.axelor.i18n.I18n;
 import com.axelor.inject.Beans;
 import com.axelor.message.db.Template;
+import com.axelor.message.db.repo.TemplateRepository;
 import com.axelor.message.service.TemplateMessageService;
 import com.axelor.studio.db.repo.AppBaseRepository;
 import com.google.common.base.MoreObjects;
@@ -104,6 +105,7 @@ public class StockMoveServiceImpl implements StockMoveService {
   protected AppStockService appStockService;
   protected ProductCompanyService productCompanyService;
   protected StockLocationService stockLocationService;
+  protected TemplateRepository templateRepository;
 
   @Inject
   public StockMoveServiceImpl(
@@ -118,7 +120,8 @@ public class StockMoveServiceImpl implements StockMoveService {
       StockConfigService stockConfigService,
       AppStockService appStockService,
       ProductCompanyService productCompanyService,
-      StockLocationService stockLocationService) {
+      StockLocationService stockLocationService,
+      TemplateRepository templateRepository) {
     this.stockMoveLineService = stockMoveLineService;
     this.stockMoveToolService = stockMoveToolService;
     this.stockMoveLineRepo = stockMoveLineRepository;
@@ -131,6 +134,7 @@ public class StockMoveServiceImpl implements StockMoveService {
     this.appStockService = appStockService;
     this.productCompanyService = productCompanyService;
     this.stockLocationService = stockLocationService;
+    this.templateRepository = templateRepository;
   }
 
   /**
@@ -663,7 +667,8 @@ public class StockMoveServiceImpl implements StockMoveService {
           stockMove);
     }
     try {
-      Beans.get(TemplateMessageService.class).generateAndSendMessage(stockMove, template);
+      Beans.get(TemplateMessageService.class)
+          .generateAndSendMessage(stockMove, templateRepository.find(template.getId()));
     } catch (Exception e) {
       TraceBackService.trace(
           new AxelorMessageException(
