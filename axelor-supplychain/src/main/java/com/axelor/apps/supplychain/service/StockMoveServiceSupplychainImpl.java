@@ -69,6 +69,7 @@ import com.axelor.db.Query;
 import com.axelor.i18n.I18n;
 import com.axelor.inject.Beans;
 import com.axelor.message.db.Template;
+import com.axelor.message.db.repo.TemplateRepository;
 import com.axelor.studio.db.AppSupplychain;
 import com.google.common.base.Strings;
 import com.google.common.collect.Sets;
@@ -133,7 +134,8 @@ public class StockMoveServiceSupplychainImpl extends StockMoveServiceImpl
       PfpService pfpService,
       SaleOrderConfirmService saleOrderConfirmService,
       StockMoveLineServiceSupplychain stockMoveLineServiceSupplychain,
-      PurchaseOrderReceiptStateService purchaseOrderReceiptStateService) {
+      PurchaseOrderReceiptStateService purchaseOrderReceiptStateService,
+      TemplateRepository templateRepository) {
     super(
         stockMoveLineService,
         stockMoveToolService,
@@ -146,7 +148,8 @@ public class StockMoveServiceSupplychainImpl extends StockMoveServiceImpl
         stockConfigService,
         appStockService,
         productCompanyService,
-        stockLocationService);
+        stockLocationService,
+        templateRepository);
     this.appSupplyChainService = appSupplyChainService;
     this.appAccountService = appAccountService;
     this.purchaseOrderRepo = purchaseOrderRepo;
