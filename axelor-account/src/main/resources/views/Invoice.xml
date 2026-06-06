@@ -413,7 +413,6 @@
     </menubar>
 
     <panel name="mainPanel">
-      <field name="printedPDF" hidden="true"/><!-- Needed to be able to use it in menu -->
       <panel name="statusSelectPanel" colSpan="7" stacked="true">
         <field name="statusSelect" widget="NavSelect" showIf="operationSubTypeSelect != 2"
           showTitle="false"/>
@@ -1144,6 +1143,13 @@
         <field name="latePaymentInterestSourceInvoice" grid-view="invoice-grid"
           form-view="invoice-form" showIf="operationSubTypeSelect == 9"
           if="__config__.app.getApp('account')?.enableLatePaymentInterest"/>
+      </panel>
+      <panel name="supplierDocumentPanel" title="Supplier document"
+        hideIf="operationTypeSelect == 3 || operationTypeSelect == 4" canCollapse="true"
+        collapseIf="true">
+        <field name="printedPDF" widget="binary-link" colSpan="12" showTitle="false"
+          x-accept="image/*, application/pdf" onChange="action-invoice-reset-is-printed-pdf-signed"/>
+        <field name="isPrintedPDFDigitallySigned" hidden="true"/>
       </panel>
       <panel name="datesPanel" title="Dates" readonlyIf="statusSelect == 3" canCollapse="true"
         collapseIf="true">
@@ -2292,6 +2298,10 @@
     <attribute name="domain" for="paymentCondition"
       expr="eval: &quot; SIZE(self.paymentConditionLineList) &lt; 2 &quot;"
       if="!__config__.app.getApp('account').allowMultiInvoiceTerms"/>
+  </action-attrs>
+
+  <action-attrs name="action-invoice-reset-is-printed-pdf-signed">
+    <attribute for="isPrintedPDFDigitallySigned" name="value" expr="eval: false"/>
   </action-attrs>
 
   <!-- ACTION VALIDATE -->
